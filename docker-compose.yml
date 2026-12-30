@@ -1,0 +1,20 @@
+# Local PostgreSQL only. The application itself is a WAR, not a container.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: treasury
+      POSTGRES_USER: treasury
+      POSTGRES_PASSWORD: treasury
+    ports:
+      - "5432:5432"
+    volumes:
+      - treasury-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U treasury -d treasury"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  treasury-data:

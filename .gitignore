@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.log
+zap-report.html
+target/zap-report.html
+.mvn/wrapper/maven-wrapper.jar
+ui/node_modules/
+ui/dist/

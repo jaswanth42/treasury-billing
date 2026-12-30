@@ -1,0 +1,30 @@
+server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+spring:
+  application:
+    name: treasury-billing
+  datasource:
+    url: jdbc:postgresql://localhost:5432/treasury
+    username: treasury
+    password: treasury
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      write-bigdecimal-as-plain: true
+
+logging:
+  level:
+    com.treasury.billing: info
